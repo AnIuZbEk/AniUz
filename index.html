@@ -7,120 +7,101 @@
 <title>AniUz — Anime olami</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090811;color:white;
- font-family:Arial,sans-serif
-}
-header{
- background:#151020;padding:18px;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #34204c
-}
-.logo{font-size:27px;font-weight:bold;color:#a855f7}
+body{margin:0;background:#090811;color:white;font-family:Arial,sans-serif}
+header{background:#151020;padding:18px;display:flex;justify-content:space-between;border-bottom:1px solid #34204c}
+.logo{font-size:28px;font-weight:bold;color:#a855f7}
 .logo span{color:white}
-nav{display:flex;gap:18px;margin-top:15px}
+nav{padding:15px;display:flex;gap:18px}
 nav a{color:#ddd;text-decoration:none}
-.hero{
- padding:45px 20px;text-align:center;
- background:linear-gradient(135deg,#211039,#090811);
-}
-.hero h1{font-size:34px;margin-bottom:10px}
+.hero{text-align:center;padding:35px 18px;background:linear-gradient(135deg,#321052,#090811)}
+.hero h1{font-size:30px}
 .hero p{color:#c6b6d8}
-input{
- width:100%;padding:15px;border-radius:12px;
- border:1px solid #7543a8;background:#171322;
- color:white;font-size:16px;margin-top:20px
-}
-h2{padding:0 18px;color:#c084fc}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:14px;padding:15px
-}
-.card{
- background:#191423;border-radius:12px;
- overflow:hidden;border:1px solid #30213f
-}
-.poster{
- height:170px;display:flex;align-items:center;
- justify-content:center;text-align:center;
- font-size:23px;font-weight:bold;padding:10px;
- background:linear-gradient(145deg,#35115b,#111827);
-}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #7543a8;background:#171322;color:white;font-size:16px}
+h2{padding:0 15px;color:#c084fc}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:15px}
+.card{background:#191423;border-radius:12px;overflow:hidden;border:1px solid #30213f}
+.card img{width:100%;height:210px;object-fit:cover;background:#251536}
 .card h3{font-size:16px;margin:12px}
 .card p{font-size:12px;color:#bbaacb;margin:12px}
-footer{
- text-align:center;padding:30px;color:#9c8ba9
-}
+footer{text-align:center;padding:30px;color:#9c8ba9}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">Ani<span>Uz</span> ✦</div>
- <div>☰</div>
+<div class="logo">Ani<span>Uz</span> ✦</div>
+<div>☰</div>
 </header>
 
-<nav style="padding:12px 18px">
- <a href="#">Bosh sahifa</a>
- <a href="#anime">Animelar</a>
- <a href="#about">Biz haqimizda</a>
+<nav>
+<a href="#">Bosh sahifa</a>
+<a href="#anime">Animelar</a>
+<a href="#about">Biz haqimizda</a>
 </nav>
 
 <section class="hero">
- <h1>Anime olamiga xush kelibsiz!</h1>
- <p>Sevimli animelaringizni AniUz bilan kashf eting.</p>
- <input id="search" placeholder="Anime qidirish...">
+<h1>Anime olamiga xush kelibsiz!</h1>
+<p>Sevimli animelaringizni AniUz bilan kashf eting.</p>
+<input id="search" placeholder="Anime qidirish...">
 </section>
 
 <h2 id="anime">🔥 Mashhur animelar</h2>
-
 <div class="grid" id="catalog">
 
-<div class="card">
- <div class="poster">SOLO<br>LEVELING</div>
- <h3>Solo Leveling</h3>
- <p>Fantastika • Sarguzasht</p>
+<div class="card" data-id="52299">
+<img alt="Solo Leveling posteri">
+<h3>Solo Leveling</h3>
+<p>Fantastika • Sarguzasht</p>
 </div>
 
-<div class="card">
- <div class="poster">CHAINSAW<br>MAN</div>
- <h3>Chainsaw Man</h3>
- <p>Jang • Fantastika</p>
+<div class="card" data-id="44511">
+<img alt="Chainsaw Man posteri">
+<h3>Chainsaw Man</h3>
+<p>Jang • Fantastika</p>
 </div>
 
-<div class="card">
- <div class="poster">DEMON<br>SLAYER</div>
- <h3>Demon Slayer</h3>
- <p>Jang • Sarguzasht</p>
+<div class="card" data-id="38000">
+<img alt="Demon Slayer posteri">
+<h3>Demon Slayer</h3>
+<p>Jang • Sarguzasht</p>
 </div>
 
-<div class="card">
- <div class="poster">JUJUTSU<br>KAISEN</div>
- <h3>Jujutsu Kaisen</h3>
- <p>Fantastika • Jang</p>
+<div class="card" data-id="40748">
+<img alt="Jujutsu Kaisen posteri">
+<h3>Jujutsu Kaisen</h3>
+<p>Fantastika • Jang</p>
 </div>
 
 </div>
 
 <section id="about" style="padding:20px">
- <h2>AniUz haqida</h2>
- <p>O‘zbek tilidagi anime olamiga xush kelibsiz!</p>
+<h2>AniUz haqida</h2>
+<p>O‘zbek tilidagi anime olamiga xush kelibsiz!</p>
 </section>
 
-<footer>
- © 2026 AniUz | Anime olami
-</footer>
+<footer>© 2026 AniUz | Anime olami</footer>
 
 <script>
 const search=document.getElementById('search');
+const cards=document.querySelectorAll('.card');
+
 search.addEventListener('input',()=>{
  const value=search.value.toLowerCase();
- document.querySelectorAll('.card').forEach(card=>{
-  card.style.display=card.innerText.toLowerCase()
-  .includes(value)?'block':'none';
+ cards.forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
  });
 });
-</script>
 
+cards.forEach(async card=>{
+ try{
+  const id=card.dataset.id;
+  const response=await fetch('https://api.jikan.moe/v4/anime/'+id);
+  const result=await response.json();
+  const image=result.data.images.jpg.large_image_url;
+  card.querySelector('img').src=image;
+ }catch(error){
+  console.log('Poster yuklanmadi');
+ }
+});
+</script>
 </body>
 </html>
