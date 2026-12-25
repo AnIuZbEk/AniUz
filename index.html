@@ -25,6 +25,7 @@ h2{padding:0 15px;color:#c084fc}
 .card h3{font-size:16px;margin:12px}
 .card p{font-size:12px;color:#bbaacb;margin:12px}
 footer{text-align:center;padding:30px;color:#9c8ba9}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -32,77 +33,51 @@ footer{text-align:center;padding:30px;color:#9c8ba9}
 <div class="logo">Ani<span>Uz</span> ✦</div>
 <div>☰</div>
 </header>
-
 <nav>
 <a href="#">Bosh sahifa</a>
 <a href="#anime">Animelar</a>
 <a href="#about">Biz haqimizda</a>
 </nav>
-
 <section class="hero">
 <h1>Anime olamiga xush kelibsiz!</h1>
 <p>Sevimli animelaringizni AniUz bilan kashf eting.</p>
 <input id="search" placeholder="Anime qidirish...">
 </section>
-
 <h2 id="anime">🔥 Mashhur animelar</h2>
 <div class="grid" id="catalog">
-
-<div class="card" data-id="52299">
-<img alt="Solo Leveling posteri">
-<h3>Solo Leveling</h3>
-<p>Fantastika • Sarguzasht</p>
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/1806/126216.jpg" alt="Solo Leveling posteri">
+<h3>Solo Leveling</h3><p>Fantastika • Sarguzasht</p>
 </div>
-
-<div class="card" data-id="44511">
-<img alt="Chainsaw Man posteri">
-<h3>Chainsaw Man</h3>
-<p>Jang • Fantastika</p>
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/1806/126216.jpg" alt="Chainsaw Man posteri">
+<h3>Chainsaw Man</h3><p>Jang • Fantastika</p>
 </div>
-
-<div class="card" data-id="38000">
-<img alt="Demon Slayer posteri">
-<h3>Demon Slayer</h3>
-<p>Jang • Sarguzasht</p>
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/1286/99889.jpg" alt="Demon Slayer posteri">
+<h3>Demon Slayer</h3><p>Jang • Sarguzasht</p>
 </div>
-
-<div class="card" data-id="40748">
-<img alt="Jujutsu Kaisen posteri">
-<h3>Jujutsu Kaisen</h3>
-<p>Fantastika • Jang</p>
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/1171/109222.jpg" alt="Jujutsu Kaisen posteri">
+<h3>Jujutsu Kaisen</h3><p>Fantastika • Jang</p>
 </div>
-
 </div>
-
 <section id="about" style="padding:20px">
 <h2>AniUz haqida</h2>
 <p>O‘zbek tilidagi anime olamiga xush kelibsiz!</p>
 </section>
-
 <footer>© 2026 AniUz | Anime olami</footer>
-
 <script>
 const search=document.getElementById('search');
 const cards=document.querySelectorAll('.card');
-
 search.addEventListener('input',()=>{
- const value=search.value.toLowerCase();
- cards.forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
- });
+const value=search.value.toLowerCase();
+cards.forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
 });
-
-cards.forEach(async card=>{
- try{
-  const id=card.dataset.id;
-  const response=await fetch('https://api.jikan.moe/v4/anime/'+id);
-  const result=await response.json();
-  const image=result.data.images.jpg.large_image_url;
-  card.querySelector('img').src=image;
- }catch(error){
-  console.log('Poster yuklanmadi');
- }
 });
 </script>
 </body>
 </html>
+
+ 
