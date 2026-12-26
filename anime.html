@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AniUz — Anime</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090811;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#151020;
+ padding:20px;
+ border-bottom:1px solid #34204c;
+}
+.logo{
+ color:#c084fc;
+ font-size:28px;
+ font-weight:bold;
+}
+a{color:#c084fc;text-decoration:none}
+main{
+ max-width:700px;
+ margin:auto;
+ padding:20px;
+}
+.poster{
+ width:100%;
+ max-height:400px;
+ object-fit:cover;
+ border-radius:15px;
+}
+h1{color:#c084fc}
+.info{
+ background:#191423;
+ padding:18px;
+ border-radius:14px;
+ margin-top:18px;
+}
+button{
+ background:#8b35cf;
+ color:white;
+ border:0;
+ padding:13px 22px;
+ border-radius:10px;
+ font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AniUz ✦</div>
+</header>
+
+<main>
+<a href="index.html">← Bosh sahifaga qaytish</a>
+
+<div class="info">
+<img id="poster" class="poster" src="" alt="Anime posteri">
+<h1 id="title">Anime</h1>
+<p id="genre">Anime janri</p>
+<p id="description">AniUz anime olamiga xush kelibsiz!</p>
+</div>
+
+</main>
+
+<script>
+const params = new URLSearchParams(location.search);
+const name = params.get("title") || "Anime";
+
+const anime = {
+ "Solo Leveling": {
+  image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+  genre:"Fantastika • Sarguzasht",
+  description:"Solo Leveling anime sahifasi."
+ },
+ "Chainsaw Man": {
+  image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+  genre:"Jang • Fantastika",
+  description:"Chainsaw Man anime sahifasi."
+ },
+ "Demon Slayer": {
+  image:"https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+  genre:"Jang • Sarguzasht",
+  description:"Demon Slayer anime sahifasi."
+ },
+ "Jujutsu Kaisen": {
+  image:"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+  genre:"Fantastika • Jang",
+  description:"Jujutsu Kaisen anime sahifasi."
+ }
+};
+
+const selected = anime[name] || anime["Solo Leveling"];
+
+document.getElementById("title").textContent = name;
+document.getElementById("poster").src = selected.image;
+document.getElementById("genre").textContent = selected.genre;
+document.getElementById("description").textContent = selected.description;
+</script>
+
+</body>
+</html>
