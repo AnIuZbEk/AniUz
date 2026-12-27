@@ -87,14 +87,36 @@ font-size:16px;
 </section>
 <footer>© 2026 AniUz | Anime olami</footer>
 <script>
+
 const search=document.getElementById('search');
+const genre=document.getElementById('genre');
 const cards=document.querySelectorAll('.card');
-search.addEventListener('input',()=>{
-const value=search.value.toLowerCase();
-cards.forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
-});
-});
+
+function filterCards(){
+
+ const value=search.value.toLowerCase().trim();
+ const selectedGenre=genre.value;
+
+ cards.forEach(card=>{
+
+  const text=card.innerText.toLowerCase();
+
+  const matchesSearch=text.includes(value);
+
+  const matchesGenre=
+   selectedGenre==="all" ||
+   text.includes(selectedGenre);
+
+  card.style.display=
+   matchesSearch && matchesGenre ? "block":"none";
+
+ });
+
+}
+
+search.addEventListener('input',filterCards);
+genre.addEventListener('change',filterCards);
+ 
 </script>
 </body>
 </html>
