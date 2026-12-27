@@ -5,53 +5,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AniUz — Anime</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#090811;
  color:white;
  font-family:Arial,sans-serif;
 }
+
 header{
  background:#151020;
- padding:20px;
+ padding:18px;
  border-bottom:1px solid #34204c;
 }
+
 .logo{
  color:#c084fc;
  font-size:28px;
  font-weight:bold;
 }
-a{color:#c084fc;text-decoration:none}
+
+a{
+ color:#c084fc;
+ text-decoration:none;
+}
+
 main{
- max-width:700px;
+ max-width:750px;
  margin:auto;
  padding:20px;
 }
-.poster{
- width:100%;
- max-height:400px;
- object-fit:cover;
- border-radius:15px;
-}
-h1{color:#c084fc}
+
 .info{
  background:#191423;
  padding:18px;
- border-radius:14px;
+ border-radius:15px;
  margin-top:18px;
 }
-button{
- background:#8b35cf;
- color:white;
- border:0;
- padding:13px 22px;
+
+.poster{
+ width:100%;
+ max-height:420px;
+ object-fit:cover;
+ border-radius:14px;
+}
+
+h1,h2{
+ color:#c084fc;
+}
+
+.details{
+ color:#c5b5d5;
+ line-height:1.7;
+}
+
+select{
+ width:100%;
+ padding:14px;
  border-radius:10px;
+ background:#191423;
+ color:white;
+ border:1px solid #7543a8;
  font-size:16px;
+ margin:10px 0;
+}
+
+.episodes{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+
+.episode{
+ background:#251936;
+ color:white;
+ padding:15px 5px;
+ border:1px solid #593477;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:14px;
+}
+
+.episode:active{
+ background:#8b35cf;
+}
+
+.message{
+ color:#c5b5d5;
+ text-align:center;
+ padding:15px;
+}
+
+button{
+ cursor:pointer;
+}
+
+@media(min-width:600px){
+ .episodes{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -59,51 +116,135 @@ button{
 </header>
 
 <main>
+
 <a href="index.html">← Bosh sahifaga qaytish</a>
 
 <div class="info">
 <img id="poster" class="poster" src="" alt="Anime posteri">
+
 <h1 id="title">Anime</h1>
-<p id="genre">Anime janri</p>
-<p id="description">AniUz anime olamiga xush kelibsiz!</p>
+
+<p id="genre" class="details"></p>
+<p id="description" class="details"></p>
+<p id="year" class="details"></p>
+</div>
+
+<div class="info">
+<h2>🎬 Mavsumlar</h2>
+
+<select id="season"></select>
+
+<h2>📺 Qismlar</h2>
+
+<div class="episodes" id="episodes"></div>
+
+<p class="message" id="message">
+Tomosha qilish uchun qismni tanlang.
+</p>
 </div>
 
 </main>
 
 <script>
+
 const params = new URLSearchParams(location.search);
-const name = params.get("title") || "Anime";
+const name = params.get("title") || "Solo Leveling";
 
 const anime = {
- "Solo Leveling": {
-  image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
-  genre:"Fantastika • Sarguzasht",
-  description:"Solo Leveling anime sahifasi."
- },
- "Chainsaw Man": {
-  image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
-  genre:"Jang • Fantastika",
-  description:"Chainsaw Man anime sahifasi."
- },
- "Demon Slayer": {
-  image:"https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
-  genre:"Jang • Sarguzasht",
-  description:"Demon Slayer anime sahifasi."
- },
- "Jujutsu Kaisen": {
-  image:"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
-  genre:"Fantastika • Jang",
-  description:"Jujutsu Kaisen anime sahifasi."
- }
+
+"Solo Leveling":{
+ image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+ genre:"Fantastika • Sarguzasht",
+ description:"Sung Jin-Woo va uning kuchayib borayotgan sarguzashtlari.",
+ year:"2024",
+ seasons:[
+  {name:"1-fasl",count:12},
+  {name:"2-fasl",count:13}
+ ]
+},
+
+"Chainsaw Man":{
+ image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+ genre:"Jang • Fantastika",
+ description:"Denji va uning Chainsaw Man sifatidagi sarguzashtlari.",
+ year:"2022",
+ seasons:[
+  {name:"1-fasl",count:12}
+ ]
+},
+
+"Demon Slayer":{
+ image:"https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+ genre:"Jang • Sarguzasht",
+ description:"Tanjiro va uning jinlarga qarshi kurashi.",
+ year:"2019",
+ seasons:[
+  {name:"1-fasl",count:26}
+ ]
+},
+
+"Jujutsu Kaisen":{
+ image:"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+ genre:"Fantastika • Jang",
+ description:"Yuji Itadori va la'natlar dunyosi.",
+ year:"2020",
+ seasons:[
+  {name:"1-fasl",count:24},
+  {name:"2-fasl",count:23}
+ ]
+}
+
 };
 
 const selected = anime[name] || anime["Solo Leveling"];
 
-document.getElementById("title").textContent = name;
-document.getElementById("poster").src = selected.image;
-document.getElementById("genre").textContent = selected.genre;
-document.getElementById("description").textContent = selected.description;
+document.getElementById("title").textContent=name;
+document.getElementById("poster").src=selected.image;
+document.getElementById("genre").textContent=selected.genre;
+document.getElementById("description").textContent=selected.description;
+document.getElementById("year").textContent="Chiqqan yili: "+selected.year;
+
+const seasonSelect=document.getElementById("season");
+const episodes=document.getElementById("episodes");
+const message=document.getElementById("message");
+
+selected.seasons.forEach((season,index)=>{
+ const option=document.createElement("option");
+ option.value=index;
+ option.textContent=season.name;
+ seasonSelect.appendChild(option);
+});
+
+function showEpisodes(){
+
+ episodes.innerHTML="";
+
+ const season=selected.seasons[seasonSelect.value];
+
+ for(let i=1;i<=season.count;i++){
+
+  const btn=document.createElement("button");
+  btn.className="episode";
+  btn.textContent=i+"-qism";
+
+  btn.onclick=()=>{
+   message.textContent=
+    i+"-qism tanlandi. Video manbasi hali ulanmagan.";
+  };
+
+  episodes.appendChild(btn);
+ }
+
+ message.textContent="Tomosha qilish uchun qismni tanlang.";
+}
+
+seasonSelect.addEventListener("change",showEpisodes);
+
+showEpisodes();
+
 </script>
 
 </body>
 </html>
+
+  
