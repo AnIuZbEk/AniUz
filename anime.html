@@ -153,7 +153,7 @@ const name = params.get("title") || "Solo Leveling";
 const anime = {
 
 "Solo Leveling":{
- image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+ image:"https://sololeveling-anime.net/assets/img/top/kv_shun.png",
  genre:"Fantastika • Sarguzasht",
  description:"Sung Jin-Woo va uning kuchayib borayotgan sarguzashtlari.",
  year:"2024",
@@ -219,20 +219,28 @@ function showEpisodes(){
 
  episodes.innerHTML="";
 
- const season=selected.seasons[seasonSelect.value];
+ const season = selected.seasons[
+   Number(seasonSelect.value)
+ ] || selected.seasons[0];
 
- for(let i=1;i<=season.count;i++){
+ if(!season){
+   message.textContent="Qismlar hozircha mavjud emas.";
+   return;
+ }
 
-  const btn=document.createElement("button");
-  btn.className="episode";
-  btn.textContent=i+"-qism";
+ for(let i=1; i<=season.count; i++){
 
-  btn.onclick=()=>{
-   message.textContent=
-    i+"-qism tanlandi. Video manbasi hali ulanmagan.";
-  };
+   const btn=document.createElement("button");
 
-  episodes.appendChild(btn);
+   btn.className="episode";
+   btn.textContent=i+"-qism";
+
+   btn.addEventListener("click",()=>{
+     message.textContent=
+       name+" — "+i+"-qism tanlandi. Video manbasi hali ulanmagan.";
+   });
+
+   episodes.appendChild(btn);
  }
 
  message.textContent="Tomosha qilish uchun qismni tanlang.";
